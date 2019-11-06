@@ -8,3 +8,7 @@ This wiki is meant to be a collection of useful tips and tricks for Realm, Legio
 ## Regent
 * [Official Regent Documentation](http://regent-lang.org/reference/)
 * [How to improve program compile times](./Regent%3A-How-to-improve-program-compile-times)
+
+### Guidelines for contributing to wiki
+Please prefix page titles with either `Realm:`, `Legion:`, or `Regent:` so they are searchable by category in the sidebar. 
+Then add a link in the appropriate category on the home page.
