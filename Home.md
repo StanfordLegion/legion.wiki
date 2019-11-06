@@ -2,8 +2,9 @@ Welcome to the legion wiki!
 
 This wiki is meant to be a collection of useful tips and tricks for Realm, Legion, and Regent. 
 
-Official documentation is available here:
+## Legion
+* [Official Legion Documentation](https://legion.stanford.edu/documentation/)
 
-[Legion Documentation](https://legion.stanford.edu/documentation/)
-
-[Regent Documentation](http://regent-lang.org/reference/)
+## Regent
+* [Official Regent Documentation](http://regent-lang.org/reference/)
+* [How to improve program compile times](./Regent%3A-How-to-improve-program-compile-times)
