@@ -1,6 +1,15 @@
+1. [Overview](#Overview)
+2. [Accessors](#Accessors)
+3. [Restrictions and the CUDA Hijack](#Restrictions-and-the-CUDA-hijack)
+4. [Streams](#Streams)
+5. [Use of CUDA Libraries](#Use-of-CUDA-libraries)
+6. [Deferred Values and Buffers](#Deferred-Values-and-Buffers)
+
+## Overview
+
 From its inception, Legion has supported the use of CUDA inside of Legion tasks running on GPU processors (a GPU processor is a CPU thread running with a CUDA context implicitly attached). Importantly though, the CUDA programming model is slightly altered inside of Legion tasks. Many things that CUDA requires users to do explicitly such as performing copies of data to and from the device are handled by the Legion programming model and runtime and are not something that users need to worry about when using CUDA inside of Legion. Similarly, Legion also does not require explicit synchronization at the end of tasks as Legion will track all the "effects" of asynchronous CUDA operations that are launched inside of a Legion task. The result is that the primary form of using CUDA inside of a Legion task is to simply launch a kernel and immediately return. Here is an example from our [circuit simulation example](https://gitlab.com/StanfordLegion/legion/-/tree/master/examples/circuit):
 
-```
+```cuda
 __global__
 void update_voltages_kernel(Point<1> first,
                             const int num_nodes,
@@ -102,7 +111,7 @@ It is worth noting that our implementation maintains the synchronous semantics o
 
 As was noted previously most CUDA libraries (e.g. cuBLAS, cuDNN, cuFFT) are statically linked and therefore circumvent our CUDA hijack. That however does not mean that they cannot be used inside of Legion tasks. Instead users should explicitly call `cudaStreamCreate` in order to get the default stream for their task and then use it to set the current stream for a CUDA library.
 
-```
+```cuda
 cudaStream_t stream;
 cudaStreamCreate(&stream);
 cublasSetStream(cublas_handle, stream);
@@ -118,7 +127,7 @@ The creation of CUDA libraries such as cuBLAS is very expensive and we recommend
 
 The discouragement of synchronization for CUDA execution inside of Legion tasks can make it challenging for computations that need to return explicit future values or create temporary allocations for kernels. In the first case we do not want to synchronize to copy data back explicitly for the return value. In the second case, we do not want to synchronize unnecessarily to call `cudaFree` when the kernels are done. Legion provides special support for both of these cases with `DeferredValue` and `DeferredBuffer` objects. Examples of using both kinds of objects can be seen in the following code from the [SNAP mini-application](https://github.com/StanfordLegion/Legion-SNAP) that performs a convergence test over all the cells on GPU down to a single `bool` return value indicating whether the computation has reached a steady state:
 
-```
+```cuda
 __global__
 void gpu_outer_convergence(const Point<3> origin,
                            const AccessorRO<double,3> fa_flux0,
