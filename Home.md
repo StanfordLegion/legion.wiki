@@ -5,6 +5,7 @@ This wiki is meant to be a collection of useful tips and tricks for Realm, Legio
 ## Legion
 * [Official Legion Documentation](https://legion.stanford.edu/documentation/)
 * [Legion Mapper Interface](https://github.com/StanfordLegion/legion/blob/stable/runtime/legion/legion_mapping.h#L221)
+* [Legion and CUDA](https://github.com/StanfordLegion/legion/wiki/Legion-and-CUDA)
 
 ## Regent
 * [Official Regent Documentation](http://regent-lang.org/reference/)
