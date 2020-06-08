@@ -16,7 +16,9 @@ mymapper.cc:
 #include <legion/legion_mapping.h>
 #include "mymapper.h"
 
-class MyMapper : public Legion::Mapping::Mapper {
+using namespace Legion;
+
+class MyMapper : public Mapping::Mapper {
   ...
 };
 
