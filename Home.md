@@ -2,6 +2,9 @@ Welcome to the legion wiki!
 
 This wiki is meant to be a collection of useful tips and tricks for Realm, Legion, and Regent. 
 
+## Realm
+* [Realm Processor and Memory Kinds](https://github.com/StanfordLegion/legion/blob/stable/runtime/realm/realm_c.h#L45-L75)
+
 ## Legion
 * [Official Legion Documentation](https://legion.stanford.edu/documentation/)
 * [Legion Mapper Interface](https://github.com/StanfordLegion/legion/blob/stable/runtime/legion/legion_mapping.h#L221)
