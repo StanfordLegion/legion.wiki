@@ -4,6 +4,7 @@ This wiki is meant to be a collection of useful tips and tricks for Realm, Legio
 
 ## Realm
 * [Realm Processor and Memory Kinds](https://github.com/StanfordLegion/legion/blob/stable/runtime/realm/realm_c.h#L45-L75)
+* [Realm Machine model](https://github.com/StanfordLegion/legion/blob/stable/runtime/realm/machine.h)
 
 ## Legion
 * [Official Legion Documentation](https://legion.stanford.edu/documentation/)
