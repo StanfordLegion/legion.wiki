@@ -1,5 +1,3 @@
-# Running Legion on Frontier
-
 S3D has been tested on Frontier. Other applications still need to be tested. Here are the settings/variables used for S3D. 
 
 ## Environment
@@ -44,7 +42,7 @@ https://gitlab.com/StanfordLegion/legion/-/commit/292d5d7cf2723ac7b5451c84198c57
 
 The following patches can also be useful for scaling.
 
-Allocate IDs for 8192 nodes/64k ranks:
+### Allocate IDs for 8192 nodes/64k ranks:
 ```
 diff --git a/runtime/realm/id.h b/runtime/realm/id.h
 index 42b6fcd5f..219054c5f 100644
@@ -102,7 +100,7 @@ index 42b6fcd5f..219054c5f 100644
        };
 ```
 
-Reduce runtime memory usage:
+### Reduce runtime memory usage:
 ```
 diff --git a/runtime/realm/runtime_impl.h b/runtime/realm/runtime_impl.h
 index d739ad8f4..068ecd240 100644
@@ -119,7 +117,7 @@ index d739ad8f4..068ecd240 100644
      typedef DynamicTableAllocator<ProcessorGroupImpl, 10, 4> ProcessorGroupTableAllocator;
 ```
 
-Turn off complex number support for Regent:
+### Turn off complex number support for Regent:
 ```
 diff --git a/language/src/regent/std_base.t b/language/src/regent/std_base.t
 index d9ad6f82a..27084ee4e 100644
