@@ -40,6 +40,8 @@ git cherry-pick 292d5d7c
 ```
 https://gitlab.com/StanfordLegion/legion/-/commit/292d5d7cf2723ac7b5451c84198c576e72215d38
 
+Pass the following arguments when building Legion with CMake: `-DLegion_NETWORKS=gasnetex -DLegion_MAX_NUM_NODES=65536`
+
 The following patches can also be useful for scaling.
 
 ### Allocate IDs for 8192 nodes/64k ranks:
@@ -166,6 +168,8 @@ index 145ec601b..329a6a797 100644
    # define variable for legion_defines.h
    set(LEGION_REDOP_COMPLEX ON)
 ```
+
+For CMake build with: `-DLegion_REDOP_COMPLEX=OFF` 
 
 ## Submission script
 
