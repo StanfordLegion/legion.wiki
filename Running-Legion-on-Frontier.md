@@ -200,4 +200,4 @@ export FI_CXI_REQ_BUF_SIZE=25165824
 ```
 This will significantly increase the amount of memory used by libfabric. 
 
-In addition when running on 1 node pass the following to srun: `-network=single_node_vni`
+In addition when running on 1 node pass the following to srun: `-network=single_node_vni` (see https://github.com/StanfordLegion/gasnet/issues/22)
