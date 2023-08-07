@@ -194,6 +194,8 @@ Add `-gex:amlimit 32` to the runtime arguments for your Legion application. This
 
 If you do not want to run with flow control then set the following variables:
 ```
+export FI_MR_CACHE_MONITOR=memhooks
+export FI_CXI_RX_MATCH_MODE=software
 export FI_CXI_DEFAULT_CQ_SIZE=13107200
 export FI_CXI_REQ_BUF_MIN_POSTED=10
 export FI_CXI_REQ_BUF_SIZE=25165824
