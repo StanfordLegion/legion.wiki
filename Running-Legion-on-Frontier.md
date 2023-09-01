@@ -9,8 +9,8 @@ module swap $LMOD_FAMILY_PRGENV PrgEnv-amd
 module load cray-pmi
 module load amd/5.1.0
 module unload darshan-runtime
-export CC=gcc
-export CXX=g++
+export CC=cc
+export CXX=CC
 export HOST_CC=gcc
 export HOST_CXX=g++
 ```
@@ -202,4 +202,4 @@ export FI_CXI_REQ_BUF_SIZE=25165824
 ```
 This will significantly increase the amount of memory used by libfabric. 
 
-In addition when running on 1 node pass the following to srun: `-network=single_node_vni` (see https://github.com/StanfordLegion/gasnet/issues/22)
+In addition when running on 1 node pass the following to srun: `--network=single_node_vni` (see https://github.com/StanfordLegion/gasnet/issues/22)
