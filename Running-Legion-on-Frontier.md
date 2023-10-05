@@ -203,3 +203,13 @@ export FI_CXI_REQ_BUF_SIZE=25165824
 This will significantly increase the amount of memory used by libfabric. 
 
 In addition when running on 1 node pass the following to srun: `--network=single_node_vni` (see https://github.com/StanfordLegion/gasnet/issues/22)
+
+## Slingshot 2.1
+
+Slingshot 2.1 fixes many of the issues above and Realm flow control is no longer needed. If you see issues with hanging or freezes at startup you can try setting either of the following variables:
+
+```
+export GASNET_OFI_RECEIVE_BUFF_SIZE=2M   # default is 1MB
+  or
+export GASNET_OFI_NUM_RECEIVE_BUFFS=16   # default is 8
+```
