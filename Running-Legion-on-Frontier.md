@@ -210,6 +210,8 @@ Slingshot 2.1 fixes many of the issues above and Realm flow control is no longer
 
 ```
 export GASNET_OFI_RECEIVE_BUFF_SIZE=2M   # default is 1MB
-  or
+```
+or
+```
 export GASNET_OFI_NUM_RECEIVE_BUFFS=16   # default is 8
 ```
