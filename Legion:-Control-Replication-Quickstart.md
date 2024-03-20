@@ -47,6 +47,6 @@ Regent automatically checks every task to see if it is replicable, and marks the
 
 Otherwise, the mapping advice above generally applies to Regent programs as well.
 
-## Other tips
+## Other Tips
 
 * If you use `printf` for console printing inside $T$ then the output will be duplicated $N$ times. Use `LEGION_PRINT_ONCE` instead.
