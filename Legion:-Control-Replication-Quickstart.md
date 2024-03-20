@@ -43,7 +43,7 @@ Now if you perform an index launch within $T$, instead of having one process dis
 
 ## Activating Control Replication in Regent
 
-Regent automatically checks every task to see if it is replicable, and marks the task as such. If you wish to ensure that a task is replicable, you may add the annotation `__demand(__replicable)` to the top of the task. Note that this does not change the compiler analysis in any way, but throws an error is the marked task is not in fact replicable. It is recommended to mark your top-level task with this annotation so that you can catch any potential replicability failures at compile time.
+Regent automatically checks every task to see if it is replicable, and marks the task as such. If you wish to ensure that a task is replicable, you may add the annotation `__demand(__replicable)` to the top of the task. Note that this does not change the compiler analysis in any way, but throws an error if the marked task is not in fact replicable. It is recommended to mark your top-level task with this annotation so that you can catch any potential replicability failures at compile time.
 
 Otherwise, the mapping advice above generally applies to Regent programs as well.
 
