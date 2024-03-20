@@ -15,7 +15,9 @@ Note that $T$ itself will be executed $N$ times, so to guarantee correctness you
 * It is generally unsafe to perform operations like I/O and RNG (unless the RNG is deterministic and is seeded in a deterministic way, and the number of calls into the RNG is deterministic). Such operations can still happen in the subtasks $S$ launched by $T$, or through specialized replication-aware operations like `IndexAttach`.
 * It may be unsafe to use data structures such as hash tables, that do not guarantee iteration order, depending on how exactly the data structure is used. For example, launching a subtask only if an element is present in the hash table is fine, but iterating over a hash table and launching a task for each element is not, since different copies of $T$ on different processes might iterate over elements in a different order (again, unless the hash table is deterministic).
 
-You can run your program with `-lg:safe_ctrlrepl 1` to ask the runtime to perform (expensive) checks that will detect violations of this property. (Some additional checks are enabled if you instead pass `-lg:safe_ctrlrepl 2`.)
+You can run your program with `-lg:safe_ctrlrepl 1` to ask the runtime to perform (expensive) checks that will detect violations of this property.
+
+(An additional, stricter set of checks are enabled if you instead pass `-lg:safe_ctrlrepl 2`. In this mode, the exact values of arguments to subtasks are checked, in addition to the regions. However, because many users pack task aguments in structs, this can result in false positives if any of the data includes padding; the values will be different, but not in a way that actually influences program execution. Thus this mode is not generally recommended but can be useful for certain users.)
 
 ## Activating Control Replication in Legion
 
