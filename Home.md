@@ -11,6 +11,7 @@ This wiki is meant to be a collection of useful tips and tricks for Realm, Legio
 * [Legion Mapper Interface](https://github.com/StanfordLegion/legion/blob/stable/runtime/legion/legion_mapping.h#L221)
 * [Legion Constraints](https://github.com/StanfordLegion/legion/blob/stable/runtime/legion/legion_constraint.h)
 * [Legion and CUDA](https://github.com/StanfordLegion/legion/wiki/Legion-and-CUDA)
+* [Control replication quickstart](https://github.com/StanfordLegion/legion/wiki/Legion:-Control-replication-quickstart)
 
 ## Regent
 * [Official Regent Documentation](http://regent-lang.org/reference/)
