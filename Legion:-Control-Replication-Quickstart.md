@@ -13,7 +13,7 @@ If this gets confusing, it might help to remember the following distinction:
 
 (Legion supports both these modes, but most users are only interested in control replication, so for the remainder of this article we will only consider that mode.)
 
-## Control Replicability
+## Replicability
 
 Note that $T$ itself will be executed $N$ times, so to guarantee correctness you need to ensure that each copy of $T$ launches the same set of subtasks $S$ (otherwise the execution would be inconsistent). We call this *replicability*: if $T$ can be safely control replicated, we say that $T$ is *replicable*. A list of the requirements on replicable tasks is provided below; this list is stricter than necessarily but sufficient for a basic understanding. For the actual definition of replicability is a little more relaxed, see [the DCR paper](https://legion.stanford.edu/publications/#dcr2021).
 
