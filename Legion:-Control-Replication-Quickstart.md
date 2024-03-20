@@ -15,7 +15,7 @@ If this gets confusing, it might help to remember the following distinction:
 
 ## Replicability
 
-Note that $T$ itself will be executed $N$ times, so to guarantee correctness you need to ensure that each copy of $T$ launches the same set of subtasks $S$ (otherwise the execution would be inconsistent). We call this *replicability*: if $T$ can be safely control replicated, we say that $T$ is *replicable*. A list of the requirements on replicable tasks is provided below; this list is stricter than necessarily but sufficient for a basic understanding. For the actual definition of replicability is a little more relaxed, see [the DCR paper](https://legion.stanford.edu/publications/#dcr2021).
+Note that $T$ itself will be executed $N$ times, so to guarantee correctness you need to ensure that each copy of $T$ launches the same set of subtasks $S$ (otherwise the execution would be inconsistent). We call this *replicability*: if $T$ can be safely control replicated, we say that $T$ is *replicable*. A list of the requirements on replicable tasks is provided below; this list is stricter than necessarily but sufficient for a basic understanding. For the actual definition of replicability, see [the DCR paper](https://legion.stanford.edu/publications/#dcr2021).
 
 * It is safe for $T$ to perform any deterministic operation without side effects, e.g. arithmetic computations.
 * It is safe to perform calls to the Legion API, since the runtime executing on each process will intercept these calls and mask out the parts that correspond to the current shard.
