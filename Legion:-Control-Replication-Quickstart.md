@@ -6,13 +6,6 @@ Consider the non-control-replicated scenario where $T$ is running on one control
 
 When we execute the same program under control replication mode, a separate copy of $T$ will run on each of the $N$ worker processes (called *shards*). Every process now launches the same tasks. However, each shard only *executes* the tasks that will run locally: that is, each shard runs $S/N$ of the total amount of work. Thus the program *appears* to be running once, even though $T$ is actually being executed on all the processes.
 
-If this gets confusing, it might help to remember the following distinction:
-
- * In *replicated* execution, $T$ simply runs $N$ times. Thus the total number of subtasks is $SN$.
- * In *control replicated* execution, $T$ runs $N$ times but the subtasks are divided between the $N$ workers. Thus the total number of subtasks is $S$, just like a normal, non-control-replicated execution.
-
-(Legion supports both these modes, but most users are only interested in control replication, so for the remainder of this article we will only consider that mode.)
-
 ## Replicability
 
 Note that $T$ itself will be executed $N$ times, so to guarantee correctness you need to ensure that each copy of $T$ launches the same set of subtasks $S$ (otherwise the execution would be inconsistent). We call this *replicability*: if $T$ can be safely control replicated, we say that $T$ is *replicable*. A list of the requirements on replicable tasks is provided below; this list is stricter than necessarily but sufficient for a basic understanding. For the full (and slightly more relaxed) definition of replicability, see [the DCR paper](https://legion.stanford.edu/publications/#dcr2021).
