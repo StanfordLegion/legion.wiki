@@ -23,7 +23,7 @@ There are exceptions to all these guidelines that can be done safely, but please
 * Verify that at least one variant of $T$ is replicable (see discussion above).
 * When registering the task variant for $T$, declare it as replicable in the `TaskVariantRegistrar` using `TaskVariantRegistrar::set_replicable()`.
 
-The above are sufficient if you are control replicating the top-level task of your program and relying on the default mapper as the default mapper will automatically replicate one copy of the top-level task on each node of multi-node run presuming it can find a replicable task variant. The following steps are recommended for all other use cases:
+The above are sufficient if you are control replicating the top-level task of your program and relying on the default mapper as the default mapper will automatically replicate one copy of the top-level task on each node of multi-node run, presuming it can find a replicable task variant. The following steps are recommended for all other use cases:
 
 * Create and register a custom mapper.
 * Use your custom mapper when launching $T$, and when launching any subtask $S$ within $T$.
