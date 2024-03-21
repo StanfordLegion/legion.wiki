@@ -1,6 +1,6 @@
 ## Introduction
 
-Control replication is a transformation that makes implicitly parallel execution in Legion dramatically more scalable, by replicating the execution of the "control" part of task $T$ and automatically parallelizing and distributing the dependence analysis of any sub-tasks that $T$ launches so the effective behavior is equivalent to a single logical execution of $T$. Any task in a Legion program can be control replicated, but commonly only the top-level task needs to be control replicated to achieve scalability.
+Control replication is a transformation that makes implicitly parallel execution in Legion dramatically more scalable by replicating the execution of the "control" part of task $T$ and automatically parallelizing and distributing the dependence analysis of any sub-tasks that $T$ launches so the effective behavior is equivalent to a single logical execution of $T$. Any task in a Legion program can be control replicated, but commonly only the top-level task needs to be control replicated to achieve scalability.
 
 Consider the non-control-replicated scenario where $T$ is running on one processor and launching sub-tasks onto $N$ other processors. The process running $T$ becomes a bottleneck because $T$ has to issue work to all $N$ other processors. If $T$ launches $S$ subtasks, then $T$ generally has to send $\mathcal{O}(S)$ messages to the $N$ processors to notify them of the work they need to perform. (Usually $S = \mathcal{O}(N)$.)
 
