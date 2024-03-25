@@ -3,8 +3,8 @@ app.rg:
 ```
 local cmd = "g++ -shared -fPIC -o libmymapper.so mymapper.cc"
 assert(os.execute(cmd) == 0)
-terralib.linklibrary("libmymapper.so")
-local MAPPER = terralib.includec("mymapper.h")
+terralib.linklibrary("./libmymapper.so")
+local MAPPER = terralib.includec("mymapper.h", {"-I", "./"})
 ...
 regentlib.start(main_task, MAPPER.register_mappers)
 ```
