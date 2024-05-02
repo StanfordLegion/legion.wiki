@@ -17,8 +17,6 @@ Note that since $T$ will be executed $N$ times, in order to guarantee correctnes
 
 There are exceptions to all these guidelines that can be done safely, but please be careful. You can run your program with `-lg:safe_ctrlrepl 1` to ask the runtime to perform (expensive) checks that will detect violations of this property.
 
-(An additional, stricter set of checks are enabled if you instead pass `-lg:safe_ctrlrepl 2`. In this mode, the exact values of arguments to sub-tasks are checked, in addition to the regions. However, this mode also introduces false positives when passing structs that contain internal padding. Note that this happens with Legion's own `Domain` and `DomainPoint` types, making this virtually unavoidable in many codes. It can also happen if the user packs task arguments in structs that contain internal padding. In these cases, the values might be different, but not in a way that actually influences program execution. Thus the second level of checks is not generally recommended but can be useful for expert users who are extremely careful in their use of Legion.)
-
 ## Activating Control Replication in Legion
 
 * Choose the task $T$ that you want to replicate. This will most often be the top-level task.
