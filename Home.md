@@ -19,8 +19,8 @@ This wiki is meant to be a collection of useful tips and tricks for Realm, Legio
 * [How to generate debug symbols for GDB](https://github.com/StanfordLegion/legion/wiki/Regent:-How-to-generate-debug-symbols-for-GDB)
 
 ## Machines
-* [Frontier](https://github.com/StanfordLegion/legion/wiki/Running-Legion-on-Frontier)
-* [Marlowe](https://github.com/StanfordLegion/legion/wiki/Marlowe)
+* [Frontier](https://github.com/StanfordLegion/legion/wiki/Machine:-Frontier)
+* [Marlowe](https://github.com/StanfordLegion/legion/wiki/Machine:-Marlowe)
 
 ### Guidelines for contributing to wiki
 Please prefix page titles with either `Realm:`, `Legion:`, or `Regent:` so they are searchable by category in the sidebar. 
